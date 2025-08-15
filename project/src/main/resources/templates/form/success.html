@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <div class="top-bar">
+        <h1 style="font-size: 40px;">📚 My Library</h1>
+        <div class="user-info">
+            <img src="profile.png" alt="Profile Picture">
+            <span th:text="'Welcome, ' + ${session.loggedInUserName}">Welcome, User</span>
+            <a href="/logout" style="color: white;">Logout</a>
+        </div>
+    </div>
+
+    <p>Success
+        <span th:text="${session.loggedInUser}">User</span>
+    </p>
+</body>
+</html>

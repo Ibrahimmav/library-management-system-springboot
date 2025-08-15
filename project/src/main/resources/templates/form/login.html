@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | My Library</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f6f7fb;
+            --surface: #ffffff;
+            --text: #111827;
+            --muted-text: #6b7280;
+            --primary: #6366F1;
+            --primary-600: #5458e8;
+            --border: #e5e7eb;
+            --shadow: 0 10px 25px rgba(17, 24, 39, 0.07);
+            --radius: 14px;
+        }
+
+        * { box-sizing: border-box; margin:0; padding:0; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(180deg, #f7f8ff 0%, var(--bg) 100%);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-card {
+            background: var(--surface);
+            padding: 40px 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .form-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .styled-form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--muted-text);
+        }
+
+        .form-group input {
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 0.95rem;
+            outline: none;
+            transition: 0.2s ease;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99,102,241,0.2);
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            font-weight: 600;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: 0.2s ease;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-600);
+        }
+
+        .error-msg {
+            color: #ef4444;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-card">
+    <h1 class="form-title">🔑 Login</h1>
+    <form action="/login" method="post" class="styled-form">
+        <div class="form-group">
+            <label for="UserEmail">Email</label>
+            <input type="email" name="UserEmail" id="UserEmail" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+            <label for="UserPassword">Password</label>
+            <input type="password" name="UserPassword" id="UserPassword" placeholder="Enter your password" required>
+        </div>
+        <span class="error-msg" th:text="${failed}"></span>
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">Login</button>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>
+s

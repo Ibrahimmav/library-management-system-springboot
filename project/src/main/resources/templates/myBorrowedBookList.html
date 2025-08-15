@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library | Borrowed Books</title>
+  <style>
+    /* === VARIABLES === */
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --surface: #ffffff;
+      --surface-alt: #f9fafb;
+      --border: #e5e7eb;
+      --text: #111827;
+      --text-light: #6b7280;
+      --radius: 8px;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      --font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* === GLOBAL === */
+    body {
+      font-family: var(--font);
+      background: var(--surface-alt);
+      color: var(--text);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    a {
+      text-decoration: none;
+      color: var(--primary);
+    }
+
+    /* === NAVBAR === */
+    .navbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      font-weight: 500;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius);
+      transition: background 0.2s;
+    }
+
+    .nav-links a:hover {
+      background: var(--surface-alt);
+    }
+
+    .right-cluster {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .profile img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+    }
+
+    .auth-link {
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    /* === PAGE HEAD === */
+    .page-head {
+      padding: 2rem 0 1rem;
+    }
+
+    .page-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .sub {
+      color: var(--text-light);
+    }
+
+    /* === CARD === */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1rem;
+      overflow-x: auto;
+    }
+
+    /* === TABLE === */
+    .styled-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .styled-table th, .styled-table td {
+      padding: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .styled-table th {
+      background: var(--surface-alt);
+      color: var(--text-light);
+      font-weight: 600;
+    }
+
+    .styled-table tr:hover {
+      background: #f3f4f6;
+    }
+
+    /* === BUTTONS === */
+    .btn {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    /* === FOOTER SPACE === */
+    .footer-space {
+      height: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <div class="brand">📚 My Library</div>
+      <div class="nav-links">
+        <a href="/home">Home</a>
+        <a href="/list-books">List Books</a>
+        <a href="/my-borrowed-books" class="active">My Borrowed Books</a>
+        <a href="/contact">Contact</a>
+      </div>
+      <div class="right-cluster">
+        <div class="profile">
+          <img src="images/default.png" alt="Profile" />
+          <span class="name" th:text="${session.loggedInUserName}">Welcome</span>
+        </div>
+        <a class="auth-link" href="/logout">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="container page-head">
+    <h1 class="page-title">Borrowed Books</h1>
+    <p class="sub">Track and manage your borrowed items</p>
+  </div>
+
+  <!-- TABLE SECTION -->
+  <div class="container">
+    <div class="card">
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>S. No</th>
+            <th>Book Title</th>
+            <th>Borrowed Date</th>
+            <th>Due Date</th>
+            <th>Fine Amount</th>
+            <th>Return Book</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="borrowedBook, stat: ${borrowBooks}">
+            <td th:text="${stat.count}">1</td>
+            <td th:text="${borrowedBook.book.bookTitle}">Example Title</td>
+            <td th:text="${#temporals.format(borrowedBook.borrowDateTime, 'dd-MM-yyyy HH:mm')}">01-08-2025 10:30</td>
+            <td th:text="${#temporals.format(borrowedBook.dueDateTime, 'dd-MM-yyyy HH:mm')}">15-08-2025 10:30</td>
+            <td th:text="${borrowedBook.fineAmount} + ' ₹'">0 ₹</td>
+            <td>
+              <a th:if="${borrowedBook.returnDateTime == null}" 
+                 th:href="@{/return-book(id=${borrowedBook.id})}" 
+                 class="btn btn-primary">Return</a>
+              <span th:if="${borrowedBook.returnDateTime != null}" 
+                    th:text="'Returned on ' + ${#temporals.format(borrowedBook.returnDateTime, 'dd-MM-yyyy HH:mm')}">
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="footer-space"></div>
+
+</body>
+</html>

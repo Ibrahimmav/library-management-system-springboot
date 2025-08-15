@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin Registration | My Library</title>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/form.css">
+
+    <style>
+        :root {
+            --bg: #f6f7fb;
+            --surface: #ffffff;
+            --text: #111827;
+            --muted-text: #6b7280;
+            --primary: #6366F1;
+            --primary-600: #5458e8;
+            --danger: #ef4444;
+            --border: #e5e7eb;
+            --shadow: 0 10px 25px rgba(17, 24, 39, 0.07);
+            --radius: 14px;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Inter', system-ui, sans-serif;
+            color: var(--text);
+            background: linear-gradient(180deg, #f7f8ff 0%, var(--bg) 100%);
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: sticky; top: 0; z-index: 1000;
+            background: var(--surface);
+            box-shadow: var(--shadow);
+            border-bottom: 1px solid var(--border);
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .navbar-inner {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 16px;
+            align-items: center;
+            padding: 12px 0;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; color: var(--primary); }
+        .nav-menu { display: flex; align-items: center; gap: 18px; }
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--muted-text);
+            font-weight: 500;
+            padding: 8px 10px;
+            border-radius: 10px;
+            transition: 0.2s ease;
+        }
+        .nav-menu a:hover, .nav-menu a.active {
+            color: var(--primary);
+            background: rgba(99,102,241,0.08);
+        }
+        .right-cluster { display: flex; align-items: center; gap: 14px; }
+        .profile {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f3f4f6;
+            border: 1px solid var(--border);
+            padding: 6px 10px;
+            border-radius: 999px;
+        }
+        .profile img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+        .profile .name { font-size: .9rem; font-weight: 600; }
+        .auth-link {
+            text-decoration: none;
+            color: var(--muted-text);
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: #fff;
+            transition: 0.2s ease;
+        }
+        .auth-link:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+            background: rgba(99,102,241,0.06);
+        }
+
+        /* FORM CARD */
+        .form-container {
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        .form-card {
+            background: var(--surface);
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            max-width: 500px;
+            width: 100%;
+        }
+        .form-title {
+            margin: 0 0 20px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .styled-form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .form-group label {
+            font-weight: 600;
+            color: var(--muted-text);
+        }
+        .form-group input {
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 0.95rem;
+            outline: none;
+            transition: 0.2s ease;
+        }
+        .form-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99,102,241,0.2);
+        }
+        .form-actions {
+            margin-top: 10px;
+            display: flex;
+            justify-content: flex-end;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            font-weight: 600;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+        .btn-primary:hover {
+            background: var(--primary-600);
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="container navbar-inner">
+        <div class="brand"><i class="fa-solid fa-book-open"></i> <span>My Library</span></div>
+
+        <nav class="nav-menu">
+            <a href="/" class="">Home</a>
+            <a href="/books">Books</a>
+            <a href="/display-my-borrowed-books">My Borrowed</a>
+            <a th:if="${session.loggedInUserRole == 'Admin'}" href="/users">Users</a>
+        </nav>
+
+        <div class="right-cluster">
+            <div class="profile" th:if="${session.loggedInUserRole != null}">
+                <img src="/images/profile.png" alt="Profile" />
+                <span class="name" th:text="${session.loggedInUserName}">User</span>
+            </div>
+            <a class="auth-link" th:if="${session.loggedInUserRole != null}" href="/logout">Logout</a>
+            <a class="auth-link" th:if="${session.loggedInUserRole == null}" href="/login">Login</a>
+        </div>
+    </div>
+</header>
+
+<!-- FORM -->
+<main class="container form-container">
+    <div class="form-card">
+        <h1 class="form-title">➕ Admin Registration</h1>
+        <form action="/admin-registration" method="post" class="styled-form">
+            <div class="form-group">
+                <label for="AdminName">Full Name</label>
+                <input type="text" name="AdminName" id="AdminName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="AdminDesignation">Designation</label>
+                <input type="text" name="AdminDesignation" id="AdminDesignation" required>
+            </div>
+
+            <div class="form-group">
+                <label for="AdminEmail">Email</label>
+                <input type="email" name="AdminEmail" id="AdminEmail" required>
+            </div>
+
+            <div class="form-group">
+                <label for="AdminPassword">Create Password</label>
+                <input type="password" name="AdminPassword" id="AdminPassword" required>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Register</button>
+            </div>
+        </form>
+    </div>
+</main>
+
+</body>
+</html>

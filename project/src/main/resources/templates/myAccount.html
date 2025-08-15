@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Account</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background-color: #4a90e2;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .top-bar h1 {
+            font-size: 32px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-info img {
+            height: 50px;
+            width: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid white;
+        }
+
+        .user-info span {
+            font-size: 16px;
+        }
+
+        .user-info a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .user-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* Account Container */
+        .account-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+
+        .profile-section {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-pic {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 20px;
+            border: 2px solid #ccc;
+            cursor: pointer;
+        }
+
+        .profile-info h2 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .profile-info p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .account-details {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .account-details a {
+            text-decoration: none;
+            color: #007bff;
+            font-size: 16px;
+            transition: color 0.2s;
+        }
+
+        .account-details a:hover {
+            color: #0056b3;
+        }
+
+        @media (max-width: 600px) {
+            .top-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .profile-section {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .profile-pic {
+                margin-bottom: 15px;
+            }
+
+            .user-info {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <h1>📚 My Library</h1>
+    <div class="user-info">
+        <img th:src="${user.profilePicturePath != null} ? ${user.profilePicturePath} : '/images/default-profile.png'" alt="Profile Picture">
+        <div>
+            <span th:text="'Welcome, ' + ${session.loggedInUserName}">Welcome, User</span><br>
+            <a href="/logout" th:if="${session.loggedInUserRole == 'Admin' || session.loggedInUserRole == 'Student'}">Logout</a>
+            <a href="/login" th:if="${session.loggedInUserRole == null}">Login</a>
+        </div>
+    </div>
+</div>
+
+<!-- My Account Section -->
+<div class="account-container" th:if="${user != null}">
+    <form th:action="@{/upload-profile-pic}" method="post" enctype="multipart/form-data">
+        <div class="profile-section">
+            <label for="profilePicInput">
+                <img class="profile-pic" th:src="${user.profilePicturePath != null} ? ${user.profilePicturePath} : '/images/default-profile.png'" alt="Profile Picture">
+            </label>
+            <input type="file" id="profilePicInput" name="profilePic" style="display: none;" onchange="this.form.submit()">
+
+            <div class="profile-info">
+                <h2 th:text="${user.userName}">User Name</h2>
+                <p>Email: <span th:text="${user.mailId}">user@example.com</span></p>
+                <p>Role: <span th:text="${user.role}">USER</span></p>
+            </div>
+        </div>
+    </form>
+
+    <div class="account-details">
+        <a href="/edit-account">✏️ Edit Details</a>
+        <a href="/change-password">🔐 Change Password</a>
+        <a href="/display-my-borrowed-books">📚 View Borrowed Books</a>
+        <a href="/logout">🚪 Logout</a>
+    </div>
+</div>
+
+</body>
+</html>
